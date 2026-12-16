@@ -1,0 +1,64 @@
+name: Verify the published Apple Silicon DMG
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 6
+    steps:
+      - name: Download public v0.1.0 and verify against the pinned SHA-256
+        run: |
+          set -euo pipefail
+          sw_vers
+          test "$(uname -m)" = arm64
+          cd "$RUNNER_TEMP"
+          url=https://github.com/Neky777/music/releases/download/v0.1.0
+          file=BETWEEN-Music-macOS-arm64.dmg
+          curl --proto '=https' --proto-redir '=https' -fsSL --max-time 80 --retry 1 "$url/$file" -o "$file"
+          echo "52cdbb3202cfb16400e277997919af430c3d7b29609c39e5c1b6568b2ae3f4be  $file" | shasum -a 256 -c -
+          hdiutil verify "$file" >/dev/null
+          mkdir image
+          hdiutil attach -readonly -nobrowse -mountpoint "$PWD/image" "$file"
+          trap 'hdiutil detach "$PWD/image"' EXIT
+          test "$(readlink image/Applications)" = /Applications
+          ditto "image/BETWEEN Music.app" "BETWEEN Music.app"
+      - name: Check bundle, local code signature and linked architecture
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/BETWEEN Music.app"
+          test "$(plutil -extract CFBundleIdentifier raw Contents/Info.plist)" = art.madebybetween.music
+          test "$(plutil -extract CFBundleShortVersionString raw Contents/Info.plist)" = 0.1.0
+          test "$(lipo -archs Contents/MacOS/between-music)" = arm64
+          codesign --verify --deep --strict --verbose=2 .
+          echo "Local signature only. Browser download and Apple notarization are outside this check."
+      - name: Probe first window callback on the hosted Mac
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          ulimit -c 0
+          "BETWEEN Music.app/Contents/MacOS/between-music" > startup.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..30}; do
+            if ! kill -0 "$pid" 2>/dev/null; then
+              tail -n 20 startup.log
+              exit 1
+            fi
+            if grep -Fq "First frame callback" startup.log; then
+              sleep 4
+              kill -0 "$pid"
+              grep -F 'First frame callback' startup.log
+              echo "App still running after four seconds. No account or playback tested."
+              exit 0
+            fi
+            sleep 1
+          done
+          tail -n 20 startup.log
+          exit 1
