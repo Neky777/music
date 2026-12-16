@@ -1,0 +1,35 @@
+name: "Проблема с приложением / Report a problem"
+description: "Установка, вход, музыка или окно / Install, sign-in, playback or window behavior"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Публичная задача.** Не прикладывайте код входа, токены, ссылки авторизации, файлы состояния, полные логи или личные данные. Проверьте скриншоты.
+        **Public issue.** Omit codes, tokens, authorization links, state files, full logs and personal information. Review any screenshots first.
+  - type: input
+    id: environment
+    attributes:
+      label: "Версия приложения, macOS и чип / App version, macOS and chip"
+      placeholder: "0.1.0 · macOS 27.0.1 · M1 Pro"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Где возникла проблема? / Where did it happen?"
+      options:
+        - "Установка или первый запуск / Install or first launch"
+        - "Вход / Sign-in"
+        - "Локальный файл / Local file"
+        - "Каталог или стриминг / Catalog or streaming"
+        - "Мини-плеер или рабочие столы / Mini player or Spaces"
+        - "Другое / Other"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Шаги, ожидание и результат / Steps, expectation and result"
+      description: "Для мини-плеера укажите состояние булавки и тип окна на другом столе. For Spaces, include the pin state and whether the other app was full screen."
+    validations:
+      required: true
