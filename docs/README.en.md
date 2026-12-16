@@ -10,7 +10,7 @@ This independent client has a **Russian interface**. It uses Rust, GPUI, Metal a
 
 ## Before you install
 
-- Apple Silicon only (ARM64, M1 or later). The app declares macOS 14 as its minimum. The player was tested on an M1 Pro running macOS 27.0.1. A separate [automated startup check](../CHECKS.md#проверка-публичного-dmg) ran on macOS 15. Native Liquid Glass requires macOS 26 or later. There is no Intel build. A Windows version is not planned.
+- Apple Silicon only (ARM64, M1 or later). The app declares macOS 14 as its minimum. The player was tested on an M1 Pro running macOS 27.0.1. A separate [automated startup check](../CHECKS.md#проверка-публичного-dmg) passed on macOS 15.8.3 and 26.7.3. Native Liquid Glass requires macOS 26 or later. There is no Intel build. A Windows version is not planned.
 - Version 0.1.0 is ad hoc signed. It has no Developer ID signature or Apple notarization. macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before deciding whether to open it. Do not disable Gatekeeper.
 - Download the DMG and its matching `.sha256` file from the [same release](https://github.com/Neky777/music/releases/tag/v0.1.0). From Terminal, with both in Downloads, run the following.
 

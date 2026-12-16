@@ -37,7 +37,7 @@
 | **macOS · ARM64** (Apple Silicon, M1 и новее) | [Скачать DMG](https://github.com/Neky777/music/releases/latest/download/BETWEEN-Music-macOS-arm64.dmg) |
 | **Windows** | Версия для Windows не планируется. |
 
-В сборке указан минимум macOS 14. Плеер проверен на M1 Pro с macOS 27.0.1. [Результаты проверок и ограничения](CHECKS.md). Для системного Liquid Glass нужна macOS 26 или новее. Сборки для Intel Mac нет. [Все релизы](https://github.com/Neky777/music/releases).
+В сборке указан минимум macOS 14. Плеер проверен на M1 Pro с macOS 27.0.1. На macOS 15 и 26 отдельно [проверили запуск приложения из DMG](CHECKS.md#проверка-публичного-dmg). Для системного Liquid Glass нужна macOS 26 или новее. Сборки для Intel Mac нет. [Все релизы](https://github.com/Neky777/music/releases).
 
 ## Очередь и оформление
 

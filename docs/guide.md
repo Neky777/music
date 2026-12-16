@@ -76,7 +76,7 @@ shasum -a 256 -c BETWEEN-Music-macOS-arm64.dmg.sha256
 
 ## Сборка из исходников
 
-На Mac с Apple Silicon нужны Command Line Tools с SDK macOS 26 или новее и Rust с Cargo. Проверено на macOS 27 с Rust 1.100.1. В Info.plist задан минимум macOS 14. На macOS 14 приложение отдельно не проверялось. Для macOS 15 есть [автоматическая проверка запуска](../CHECKS.md#проверка-публичного-dmg).
+На Mac с Apple Silicon нужны Command Line Tools с SDK macOS 26 или новее и Rust с Cargo. Проверено на macOS 27 с Rust 1.100.1. В Info.plist задан минимум macOS 14. На macOS 14 приложение отдельно не проверялось. Для macOS 15.8.3 и 26.7.3 пройдена [автоматическая проверка запуска](../CHECKS.md#проверка-публичного-dmg).
 
 ```sh
 git clone https://github.com/Neky777/music.git
