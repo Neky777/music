@@ -1,0 +1,10 @@
+/target/
+/dist/
+/.work/
+.DS_Store
+.env
+.env.*
+*.p12
+*.p8
+*.mobileprovision
+*.keychain-db
