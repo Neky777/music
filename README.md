@@ -14,6 +14,11 @@
 
 ![Полнооконный плеер BETWEEN Music с обложкой Nightcall и системным стеклом](docs/screenshots/now-playing.jpg)
 
+<p align="center">
+  <strong>87,7 МБ ОЗУ</strong> у BETWEEN Music &nbsp; · &nbsp; <strong>около 900 МБ</strong> у официального клиента Яндекс Музыки<br/>
+  <sub>Для BETWEEN Music приведён разовый замер на M1 Pro, для Яндекс Музыки — наблюдение пользователя. <a href="CHECKS.md#производительность">Как измеряли память</a></sub>
+</p>
+
 ## Поддерживаемые платформы
 
 | Платформа | Статус |
